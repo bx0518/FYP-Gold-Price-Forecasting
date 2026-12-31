@@ -1,10 +1,13 @@
-streamlit
-pandas
-numpy
-tensorflow
-scikit-learn
-plotly
-joblib
-yfinance
-matplotlib
-seaborn
+# Requires Python 3.12 or 3.13 (tested on 3.13)
+streamlit==1.69.0
+pandas==3.1.2
+# TensorFlow 2.22.1 fails to import with NumPy 2.6
+numpy==2.3.5
+tensorflow==2.22.1
+keras==3.16.0
+scikit-learn==1.10.0
+plotly==7.3.0
+joblib==1.6.0
+yfinance==1.9.0
+matplotlib==3.11.2
+seaborn==0.13.2
