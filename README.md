@@ -11,7 +11,7 @@ The project explores whether an LSTM (Long Short-Term Memory) neural network can
 The dashboard lets users:
 
 - View gold prices for the latest 30 trading days
-- Get a next-day prediction from the trained model (gold price + US Dollar Index inputs)
+- Get a prediction of the next day's opening price from the trained model (gold price + US Dollar Index inputs)
 - Browse historical data for gold, the S&P 500, crude oil and the US Dollar Index
 
 ---
@@ -21,7 +21,7 @@ The dashboard lets users:
 - Forecast accuracy was limited. Treat the predictions as a learning exercise, not as financial advice.
 - The model has not yet been compared with a naive baseline (tomorrow's price = today's price). For daily prices, that baseline is hard to beat, so this comparison is planned.
 - The dashboard downloads live market data from Yahoo Finance (yfinance), so it depends on that service being available.
-- Known issue: the dependencies in `requirements.txt` are not version-pinned, and the saved model (`lstm_model.h5`) does not load with recent TensorFlow / Keras versions. The hosted demo is offline until the versions are pinned or the model is re-saved.
+- The dashboard's model predicts the next day's **opening** price, because the training notebook used Open as the target.
 
 ---
 
@@ -42,9 +42,10 @@ FYP-Gold-Price-Forecasting/
 │   └── gold_price_three.csv
 │
 ├── dashboard.py          # Streamlit dashboard app
-├── lstm_model.h5         # Trained LSTM model used by the dashboard
+├── lstm_model.keras      # Trained LSTM model used by the dashboard
+├── lstm_model.h5         # Original save of the same weights (does not load in current Keras)
 ├── scaler.pkl            # Data scaler for preprocessing
-├── requirements.txt      # Python dependencies
+├── requirements.txt      # Pinned Python dependencies
 └── README.md
 ```
 
@@ -52,7 +53,7 @@ FYP-Gold-Price-Forecasting/
 
 ## 🔧 Run Locally
 
-Note: see the known issue under Limitations; the model may fail to load with the latest TensorFlow.
+Requires Python 3.12 or 3.13.
 
 1. Clone the repository
 
