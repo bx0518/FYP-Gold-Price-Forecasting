@@ -1,0 +1,2 @@
+# The hook runs in bash, which fails on Windows line endings
+*.sh text eol=lf
