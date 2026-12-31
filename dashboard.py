@@ -30,20 +30,20 @@ with latest:
         latest_data = combined_data.tail(30)
         return latest_data
 
-    def plot_latest_data():
+    def plot_latest_data(key):
         fig = px.line(X_train, x = X_train.index, y=X_train['Close'], title = "The Gold Price for Latest 30 Trading Days")
-        st.plotly_chart(fig)
+        st.plotly_chart(fig, key=key)
 
     X_train = get_latest_30_data()
 
     both, chart, historical = st.tabs(['Default', 'Chart', 'Historical Data'])
 
     with both:
-        plot_latest_data()
+        plot_latest_data("latest_default")
         st.dataframe(X_train.sort_index(ascending=False))
 
     with chart:
-        plot_latest_data()
+        plot_latest_data("latest_chart")
 
     with historical:
         st.dataframe(X_train.sort_index(ascending=False))
