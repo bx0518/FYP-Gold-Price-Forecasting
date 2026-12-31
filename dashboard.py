@@ -24,6 +24,13 @@ with latest:
         gold = yf.download("GC=F", period="3mo", interval="1d", multi_level_index=False)
         usd = yf.download("DX-Y.NYB", period="3mo", interval="1d", multi_level_index=False)
 
+        if gold.empty or usd.empty:
+            st.error("Yahoo Finance returned no data. Please try again later.")
+            st.stop()
+
+        #Yahoo can report an unfinished day with Open, High and Low as 0
+        gold = gold[(gold[["Open","High","Low"]] > 0).all(axis=1)]
+
         #Combine the Data
         combined_data = pd.merge(gold[["Open","High","Low","Close","Volume"]], usd["Close"],on="Date", how="inner")
         combined_data.rename(columns={"Close_x": "Close", "Close_y": "USD Index"}, inplace=True)
